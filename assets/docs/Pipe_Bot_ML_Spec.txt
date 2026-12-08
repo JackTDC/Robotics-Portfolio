@@ -1,0 +1,93 @@
+Machine Learning Component
+
+1. Overview
+
+The robot only captures video. A Logitech USB webcam on the Raspberry Pi streams frames over RTSP to a laptop, and the ESP handles robot control. All ML runs on the laptop: frame capture, preprocessing, defect classification, super-class aggregation, and Grad-CAM. Keeping inference off the Pi means the robot needs no GPU and the model can be large.
+
+Pipeline: Webcam → Pi → RTSP → laptop → preprocessing → TResNet-L → per-class probabilities → super-class aggregation → thresholding and alert → Grad-CAM overlay.
+
+2. Dataset: Sewer-ML
+
+Sewer-ML is the first large public sewer defect dataset, with 1.3 million images from 75,618 inspection videos collected from three Danish water utilities over nine years. Licensed inspectors annotated it, giving 17 defect classes plus normal pipe. Three properties shaped the project:
+
+* Multi-label: one frame can show several defects.
+* Imbalanced: classes were deliberately not balanced, so rare defects have few samples.
+* Professional cameras: the footage comes from standard inspection rigs, not a consumer webcam.
+
+3. Model: TResNet-L
+
+TResNet is a ResNet variant built for GPU throughput that outperformed several models designed specifically for multi-label tasks. The Sewer-ML authors' best benchmark used TResNet-L as its multi-label stage. We started from the pre-trained Sewer-ML TResNet-L checkpoint.
+
+* Input: 224×224 RGB frame, normalized with ImageNet statistics.
+* Backbone: TResNet-L (residual blocks, space-to-depth stem, anti-aliased downsampling).
+* Head: one sigmoid output per class, because several defects can appear in one frame.
+* Loss: binary cross-entropy with logits, with per-class weights to offset imbalance.
+* Optimizer: AdamW, learning rate 1e-4 with cosine decay, batch size 32, used when training with the augmented data.
+* Published baselines:
+Model	Val F2-CIW	Val F1-Normal
+ResNet-101	53.26	79.55
+TResNet-L	54.63	81.22
+Benchmark (small CNN + TResNet-L), test	55.11	90.94
+
+Metrics: F2-CIW is a class-importance-weighted F2 score. It favours recall, and its weights reflect each defect's economic cost, so missing a serious defect costs more. F1-Normal measures how well defect-free pipe is recognized.
+
+4. Super-classes
+
+Problem: with 17 visually similar, imbalanced classes, neighbouring defects were constantly confused, and fine-grained labels were unreliable on the robot's footage.
+
+Solution: the model still predicts all original classes, and each super-class score is the maximum of its members' probabilities. A super-class fires if any member is likely present.
+
+Super-class	Member defects
+Structural damage	broken pipe, surface damage, deformation, displaced joint, production error
+Deposits and obstructions	settled deposits, attached deposits, obstacle
+Roots and infiltration	roots, infiltration, intruding sealing material
+Lining and connections	lining defects, drilled hole, chained holes, branch pipe, connection with transition change
+
+Why it helps:
+
+* Confusion between look-alike classes no longer counts as an error.
+* Rare classes pool their samples, so group-level predictions are more stable.
+* An inspector needs to know "structural damage here" first. The exact subtype can be confirmed by a human.
+
+Per-super-class decision thresholds were tuned on validation frames to favour recall, matching the F2 philosophy.
+
+5. Domain adaptation
+
+The gap: the model learned from professional sewer cameras, but the robot uses a consumer Logitech webcam. Differences include:
+
+* Narrower dynamic range and weaker low-light performance
+* Different lens distortion and field of view
+* Close-range LED lighting that causes glare and hotspots
+* RTSP compression artifacts
+* Different pipe materials and diameters
+
+This causes domain shift: good accuracy on Sewer-ML does not carry over to the robot's frames.
+
+Approach: target-style augmentation. Instead of collecting a new dataset or changing the model, the training images were transformed so they look like they came from the robot's webcam. The model then learns to recognize defects under webcam-like conditions. Each augmentation targets one part of the gap:
+
+* Brightness and contrast jitter: covers the webcam's narrower dynamic range and the uneven lighting inside pipes.
+* Gaussian blur: covers the webcam's softer focus.
+* Sensor noise: covers the grain of a consumer sensor in dim conditions.
+* JPEG compression: covers the artifacts introduced by RTSP encoding.
+* Color shifts: covers differences in white balance and color rendering.
+* Mild lens distortion: covers the webcam's different optics and field of view.
+
+Because the transformations are applied randomly during training, the model sees a wide range of plausible webcam appearances, which makes it less dependent on the professional camera's look.
+
+6. Grad-CAM
+
+Grad-CAM shows which image regions drove a prediction:
+
+1. Forward pass; pick the class or super-class score to explain.
+2. Compute gradients of that score with respect to the feature maps of the last convolutional stage of TResNet-L.
+3. Average the gradients per channel to get importance weights.
+4. Take the weighted sum of the feature maps and apply ReLU.
+5. Upsample to frame size and overlay as a heatmap.
+
+Because the model is multi-label, a separate heatmap can be generated for each detected defect in the same frame.
+
+What it adds:
+
+* Sanity check: confirms the model looks at the defect, not shadows, joints, or LED glare.
+* Debugging: explains false positives and misses, and shows whether domain shift is pulling attention to the wrong cues.
+* Trust: an inspector sees the evidence behind each alert, which matters in safety-related inspection.

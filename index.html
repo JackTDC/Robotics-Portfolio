@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpit Pawar | Robotics &amp; AI Researcher</title>
+  <meta name="description"
+    content="Portfolio of Arpit Pramod Pawar — Robotics &amp; AI Researcher working on egocentric humanoid manipulation, online system identification, and field robotics." />
+  <script>
+    try {
+      if (localStorage.getItem('arpit_theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) { }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="bootLoader">
+    <div class="boot-panel">
+      <div class="boot-name">Arpit Pawar</div>
+      <div class="boot-track">
+        <div class="boot-fill" id="bootFill"></div>
+      </div>
+      <div class="boot-row"><span>SYSTEM.BOOT</span><span id="bootPct">0%</span></div>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="#top" class="brand">Arpit Pawar</a>
+      <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#skills">ARSENAL</a>
+        <a href="#work">WORK</a>
+        <a href="#publications">PAPERS</a>
+        <a href="#timeline">TIMELINE</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+      <div class="nav-right">
+        <a href="assets/docs/Arpit_Pawar_CMU_Resume.pdf" class="resume-pill">RESUME</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">ARSENAL</a>
+      <a href="#work">WORK</a>
+      <a href="#publications">PAPERS</a>
+      <a href="#timeline">TIMELINE</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </header>
+
+  <div class="hero-socials">
+    <a href="mailto:arpit.pawar0930@gmail.com" aria-label="Email" title="arpit.pawar0930@gmail.com">@</a>
+    <a href="#publications" aria-label="Papers" title="Publications &amp; Patents">P</a>
+    <a href="assets/docs/Arpit_Pawar_CMU_Resume.pdf" aria-label="CV" title="Download Resume">CV</a>
+  </div>
+
+  <a class="hero-tag-vert" href="assets/docs/Arpit_Pawar_CMU_Resume.pdf">
+    <span class="line"></span>
+    <span class="txt">RESUME</span>
+  </a>
+
+  <button class="lamp-toggle" id="themeToggle" aria-label="Toggle light and dark theme"
+    title="Toggle light / dark theme">
+    <span class="lamp-label" id="lampLabel">Light Mode</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <circle class="lamp-glow" cx="12" cy="8" r="9" fill="rgba(255,215,102,0.22)" stroke="none"></circle>
+      <path d="M12 12v6"></path>
+      <path
+        d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z">
+      </path>
+      <path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"></path>
+    </svg>
+  </button>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="pcbCanvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1>ARPIT PAWAR</h1>
+      <div class="role">Robotics &amp; AI Researcher · Control, Imitation &amp; Field Systems</div>
+      <div class="cta-row">
+        <a href="assets/docs/Arpit_Pawar_CMU_Resume.pdf" class="btn outline">RESUME</a>
+        <a href="#work" class="btn solid">VIEW PROJECTS</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>SCROLL DOWN</span>
+      <div class="mouse"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT & ARSENAL -->
+  <section id="about">
+    <div class="wrap">
+      <h2 class="sec-title reveal"><span class="light">My</span> <span class="bold">Arsenal</span></h2>
+
+      <div class="about-layout reveal">
+        <div class="about-card">
+          <div class="profile-monogram">AP</div>
+          <p>
+            Final-year Computer Engineering (AI &amp; ML) undergraduate at FCRIT (CGPA 9.57 / 10.0, 91.16th percentile)
+            and Robotics &amp; AI Research Intern at DRDO R&amp;DE(E). I build end-to-end physical robots where
+            sensor calibration, online system identification, and imitation learning meet real hardware constraints.
+          </p>
+          <div class="status-line"><span class="dot"></span>Applying for CMU M.S. in Robotics (MSR) ’27</div>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="num">6.4 mm</div>
+              <div class="lbl">G1 IK Err</div>
+            </div>
+            <div class="stat">
+              <div class="num">9.57</div>
+              <div class="lbl">CGPA</div>
+            </div>
+            <div class="stat">
+              <div class="num">AIR 13/14</div>
+              <div class="lbl">Robocon</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills">
+          <div class="skill-card">
+            <div class="icon c-violet">◈</div>
+            <h4>Control &amp; System ID</h4>
+            <div class="tags">
+              <span>Online RLS</span><span>Mink QP Diff-IK</span><span>SVD Regression</span>
+              <span>PID Control</span><span>EKF (50 Hz)</span><span>Adaptive Control</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="icon c-cyan">◎</div>
+            <h4>Robot Learning &amp; Vision</h4>
+            <div class="tags">
+              <span>ACT Co-Training</span><span>MS-TCN++</span><span>MediaPipe 3D</span>
+              <span>YOLOv8 (Hailo-8L)</span><span>TResNet-L</span><span>Grad-CAM</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="icon c-pink">⬡</div>
+            <h4>ROS 2 &amp; Autonomy</h4>
+            <div class="tags">
+              <span>ROS / ROS 2</span><span>MuJoCo</span><span>Gazebo</span>
+              <span>AMCL</span><span>A* &amp; DWA</span><span>2D LiDAR SLAM</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="icon c-green">⊞</div>
+            <h4>Embedded &amp; Sensors</h4>
+            <div class="tags">
+              <span>Raspberry Pi 4B/5</span><span>ESP32</span><span>RealSense D435i</span>
+              <span>RPLIDAR A1M8</span><span>BNO085 / MPU-6050</span><span>ADS1115 + MQ E-Nose</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="icon c-blue">⟨/⟩</div>
+            <h4>Programming &amp; Tools</h4>
+            <div class="tags">
+              <span>Python (asyncio)</span><span>C++</span><span>PyTorch</span>
+              <span>OpenCV (CUDA)</span><span>Linux</span><span>Git / Docker</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="icon c-amber">△</div>
+            <h4>CAD &amp; Fabrication</h4>
+            <div class="tags">
+              <span>SolidWorks</span><span>Fusion 360</span><span>Lead-Screw Climbers</span>
+              <span>Kiwi / Mecanum Drive</span><span>Pneumatics</span><span>3D Printing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row reveal">
+        <div class="analytics-panel">
+          <h4>Core Research Profile</h4>
+          <div class="profile-metrics">
+            <div class="pm-row"><span>Unitree G1 Mink QP Retargeting</span><strong>6.4 ± 1.8 mm @ 142 Hz</strong></div>
+            <div class="pm-row"><span>MS-TCN++ Temporal Segmentation</span><strong>87.8% Acc · 83.4 Edit</strong></div>
+            <div class="pm-row"><span>Air Duct E-Nose Classification</span><strong>93% Acc (195 Test)</strong></div>
+            <div class="pm-row"><span>Crazyflie Bench PWM→RPM Calibration</span><strong>CV R² = 0.9959</strong></div>
+            <div class="pm-row"><span>UAV–UGV GAT Detection (500 Eps)</span><strong>0.9990 ROC-AUC</strong></div>
+            <div class="pm-row"><span>Patents &amp; Manuscripts</span><strong>2 Pending · 1 Review · 1 Prep</strong>
+            </div>
+          </div>
+        </div>
+        <div class="analytics-panel">
+          <h4>Core Capabilities Radar</h4>
+          <div class="radar-wrap"><svg id="radarChart" width="300" height="245" viewBox="0 0 300 245"></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <h2 class="sec-title reveal"><span class="light">My</span> <span class="bold">Work</span></h2>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by ownership">
+        <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Work (7)</button>
+        <button class="filter-pill" data-filter="me" role="tab" aria-selected="false">Under Me / Independent
+          (4)</button>
+        <button class="filter-pill" data-filter="arc" role="tab" aria-selected="false">Under ARC — Agnel Robotics Club
+          (3)</button>
+      </div>
+
+      <div class="work-list">
+        <!-- 1. DRDO (UNDER ME) -->
+        <article class="work-row work-card reveal" data-owner="me">
+          <div class="card-header">
+            <span class="owner-tag me">Under Me · Solo Project (DRDO R&amp;DE(E))</span>
+            <span class="year-pill">Jul 2026 – Present</span>
+          </div>
+
+          <div class="drdo-security-banner" role="alert">
+            <div class="sec-icon">⚠ CONFIDENTIALITY &amp; SECURITY NOTICE — DRDO R&amp;DE(E)</div>
+            <p>Due to security reasons at DRDO R&amp;DE(E), not everything can be revealed to the public—especially
+              footage of the physical humanoid robot platform and proprietary source code. Shareable data-collection,
+              perception, and MuJoCo simulation previews are shown below.</p>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video autoplay muted loop playsinline controls preload="metadata">
+                <source src="assets/videos/drdo_unitree_sim_trimmed.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">MuJoCo Simulation: Mink QP Differential-IK Retargeting on Unitree G1 (6.4 mm @ 142
+                Hz)</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video" data-src="assets/videos/drdo_unitree_sim_trimmed.mp4" data-title="MuJoCo Simulation: Mink QP Differential-IK Retargeting on Unitree G1 (6.4 mm @ 142 Hz)">
+                <span class="clip-kind">SIM</span>
+                <span class="clip-name">Unitree G1 MuJoCo Sim</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video" data-src="assets/videos/drdo_data_collection.mp4" data-title="Wearable Intel RealSense D435i Egocentric Demonstration Recording">
+                <span class="clip-kind">DATA</span>
+                <span class="clip-name">Egocentric Data Collection</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video" data-src="assets/videos/drdo_mediapipe_test.mp4" data-title="MediaPipe 21-Landmark 3D Keypoint Extraction &amp; Continuity Test">
+                <span class="clip-kind">VISION</span>
+                <span class="clip-name">MediaPipe 3D Tracking</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>Egocentric Skill Learning for Humanoid Manipulation (Unitree G1)</h3>
+            <div class="category">DRDO R&amp;DE(Engrs) · Imitation Learning &amp; Mink QP Differential IK</div>
+            <p>
+              Solo end-to-end pipeline converting wearable Intel RealSense D435i RGB-D and IMU demonstrations into
+              metric 3D hand trajectories and 13D action vectors across 61 episodes. Diagnosed an RGB8/BGR channel
+              mismatch restoring hand detection from 0% to &gt;94%, eliminated handedness swapping via Euclidean spatial
+              continuity + One-Euro filtering (94.1% tracking validity), built subprocess-isolated ROS 2
+              <code>.db3</code>
+              ingestion, trained MS-TCN++ (87.8% frame accuracy, 83.4 Edit) alongside ACT co-training, and retargeted
+              trajectories onto a Unitree G1 in MuJoCo (6.4 ± 1.8 mm mean error @ 142 Hz, 0 violations) and physical
+              upper-body hardware.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Root-Cause Diagnostics</div>
+                <div class="h-val">0% → &gt;94% Detection</div>
+                <p>Fixed RGB8/BGR metadata mismatch, removed C++ rosbag memory leaks (&lt;0.4% drop), and replaced noisy
+                  L/R classifiers with spatial continuity.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Segmentation &amp; Policy</div>
+                <div class="h-val">87.8% Acc · 83.4 Edit</div>
+                <p>Built <code>label_segments.html</code>, trained MS-TCN++ (+19.2 Edit over baseline), and co-trained
+                  an ACT policy via EgoMimic / EgoDex.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Unitree G1 Retargeting</div>
+                <div class="h-val">6.4 ± 1.8 mm @ 142 Hz</div>
+                <p>Calibrated Mink QP differential IK frame offsets and posture damping (99.8% convergence, 0 violations
+                  across 25 trajectories + hardware tests).</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>Intel RealSense D435i</span><span>MediaPipe 3D</span><span>MS-TCN++</span>
+              <span>ACT</span><span>MuJoCo / Mink QP</span><span>Unitree G1</span>
+            </div>
+            <div class="work-links"><span class="restricted-link">Physical Bot Footage &amp; Source Code Restricted
+                (DRDO Security)</span></div>
+          </div>
+        </article>
+
+        <!-- 2. AIR DUCT BOT (UNDER ME) -->
+        <article class="work-row work-card reveal" data-owner="me">
+          <div class="card-header">
+            <span class="owner-tag me">Under Me · Patent Pending (Primary Inventor)</span>
+            <span class="year-pill">2025 – 2026</span>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video autoplay muted loop playsinline controls preload="metadata"
+                poster="assets/images/airduct_final.jpg">
+                <source src="assets/videos/airduct_vertical_climb.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">Vertical Wall-Climbing Test inside Duct Rig</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video"
+                data-src="assets/videos/airduct_vertical_climb.mp4"
+                data-poster="assets/images/airduct_final.jpg"
+                data-title="Vertical Wall-Climbing Test inside Duct Rig">
+                <span class="clip-kind">VIDEO</span>
+                <span class="clip-name">Vertical Climb Test</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/airduct_initial_stage.mp4"
+                data-poster="assets/images/airduct_poster.png"
+                data-title="Initial Dual-Chassis Drive &amp; Extension Bench Test">
+                <span class="clip-kind">VIDEO</span>
+                <span class="clip-name">Initial Chassis Test</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/airduct_final.jpg"
+                data-title="Final Assembled Dual-Chassis Rover with RPLIDAR A1M8 &amp; E-Nose Dome">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Final Bot Hardware</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/airduct_poster.png"
+                data-title="Technical Poster: Architecture, ML Classification &amp; LiDAR Heatmaps">
+                <span class="clip-kind">IMAGE</span>
+                <span class="clip-name">Technical Poster</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>Semi-Autonomous Air Duct Monitoring &amp; Gas-Source Localization Robot</h3>
+            <div class="category">Field Robotics / Embedded Sensor Fusion &amp; Chemical Mapping</div>
+            <p>
+              Designed a passively self-locking dual-chassis stepper climber (lead angle ~3.6° &lt; 8–16° friction
+              angle,
+              holding duct walls with zero motor current). Paired an ESP32 (4× AS5600 encoders via PCA9548A + MPU-6050
+              at 50 Hz) with a Raspberry Pi 4B fusing 42 full 360° RPLIDAR A1M8 scans into a 2 cm/cell Bayesian log-odds
+              occupancy grid overlaid with spatial MQ-2/7/135/136 odor heatmaps, achieving 93% classification accuracy
+              (0.93 weighted F1) across a 195-sample test set.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Climbing Mechanics</div>
+                <div class="h-val">3.6° Self-Lock Screw</div>
+                <p>Dual-chassis telescopic extension holds wall reaction forces passively after stepper de-energizing;
+                  20 cm HC-SR04 watchdog.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">SLAM &amp; Odor Heatmap</div>
+                <div class="h-val">2 cm/cell · 42 Scans</div>
+                <p>IMU-fused odometry suppresses angular slip across a 16 m × 16 m Bayesian log-odds grid overlaid with
+                  gas telemetry.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">E-Nose ML Performance</div>
+                <div class="h-val">93% Acc (195 Test)</div>
+                <p>Random Forest trained via 3-step relay-aware protocol (270 samples/run) classifies Clean Air, VOCs,
+                  CO, and Decaying Matter.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>ESP32</span><span>Raspberry Pi 4B</span><span>RPLIDAR A1M8</span>
+              <span>ADS1115</span><span>Random Forest</span><span>Self-Locking Lead Screw</span>
+            </div>
+            <div class="work-links">
+              <a href="assets/docs/Air_Duct_Report.pdf" target="_blank" rel="noopener">Full Technical
+                Report (PDF) →</a>
+              <a href="assets/docs/Air_Duct_Presentation.pdf" target="_blank"
+                rel="noopener">Presentation Slides (PDF) →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. PIPE BOT (UNDER ME) -->
+        <article class="work-row work-card reveal" data-owner="me">
+          <div class="card-header">
+            <span class="owner-tag me">Under Me · Patent Pending (Primary Inventor)</span>
+            <span class="year-pill">2025 – 2026</span>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video autoplay muted loop playsinline controls preload="metadata"
+                poster="assets/images/pipe_inside.jpeg">
+                <source src="assets/videos/pipe_ml_detection.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">Real-Time TResNet-L Defect Detection &amp; Grad-CAM Overlay</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video"
+                data-src="assets/videos/pipe_ml_detection.mp4"
+                data-poster="assets/images/pipe_inside.jpeg"
+                data-title="Real-Time TResNet-L Defect Detection &amp; Grad-CAM Overlay">
+                <span class="clip-kind">VIDEO</span>
+                <span class="clip-name">ML Defect Detection</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/pipe_vertical_climb.mp4" data-poster="assets/images/pipe_1.jpeg"
+                data-title="Spring-Loaded Six-Wheel Vertical Pipe Climbing Test">
+                <span class="clip-kind">VIDEO</span>
+                <span class="clip-name">Vertical Pipe Climb</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/pipe_inside.jpeg"
+                data-title="Compliant Six-Wheel Chassis Operating Inside Test Pipe">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Inside Pipe View</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image" data-src="assets/images/pipe_1.jpeg"
+                data-title="Spring-Loaded Pipe Inspection Robot Hardware Assembly">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Chassis Photo 1</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image" data-src="assets/images/pipe_2.jpeg"
+                data-title="Pipe Inspection Robot Suspension &amp; Wheel Geometry">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Chassis Photo 2</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image" data-src="assets/images/pipe_3.jpeg"
+                data-title="Onboard Electronics &amp; Webcam Rig">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Hardware Detail 3</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image" data-src="assets/images/pipe_4.jpeg"
+                data-title="Six-Wheel Compliant Frame Test">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Hardware Detail 4</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>Adaptive Pipe Inspection Robot with Domain-Adapted TResNet-L</h3>
+            <div class="category">Computer Vision / Domain Adaptation &amp; Compliant Locomotion</div>
+            <p>
+              Built a spring-loaded six-wheel robot that adapts radially to varying pipe diameters and climbs vertically
+              while streaming RTSP video to a host GPU running TResNet-L initialized from Sewer-ML (1.3M images, 17
+              classes). Collapsed fine-grained labels into four operational super-classes, applied target-style webcam
+              augmentations (blur, sensor noise, RTSP compression, lighting jitter), and overlaid per-defect Grad-CAM
+              heatmaps—shifting attention onto real cracks rather than LED glare.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Compliant Mechanism</div>
+                <div class="h-val">6-Wheel Adaptive Rig</div>
+                <p>Spring-loaded suspension maintains radial pipe-wall contact across diameter variations and vertical
+                  shafts.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Domain Adaptation</div>
+                <div class="h-val">17 → 4 Super-Classes</div>
+                <p>Target-style augmentations bridge professional Sewer-ML rigs (1.3M images) to low-cost RTSP USB
+                  webcams.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Explainable Alerts</div>
+                <div class="h-val">Per-Defect Grad-CAM</div>
+                <p>Live heatmaps confirm model attention locks onto structural cracks/obstructions instead of specular
+                  LED glare.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>TResNet-L</span><span>Sewer-ML</span><span>Domain Adaptation</span>
+              <span>Grad-CAM</span><span>RTSP</span><span>Raspberry Pi / ESP32</span>
+            </div>
+            <div class="work-links">
+              <a href="assets/docs/Pipe_Bot_ML_Spec.txt" target="_blank" rel="noopener">ML Architecture Spec (.txt) →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. JDET UAV-UGV (UNDER ME) -->
+        <article class="work-row work-card reveal" data-owner="me">
+          <div class="card-header">
+            <span class="owner-tag me">Under Me · JDET Research &amp; Submitted Paper</span>
+            <span class="year-pill">Jul – Sep 2026</span>
+          </div>
+
+          <div class="work-info">
+            <h3>Trust-Aware Routing in Simulated UAV–UGV Networks: Quantum vs. Classical</h3>
+            <div class="category">Multi-Agent Systems / Graph Attention &amp; Network Simulation</div>
+            <p>
+              Solely implemented the discrete-time Python simulator for a 20-robot cooperative UAV–UGV fleet (10 dB SNR
+              gates, 20 MHz channel, 64-packet FIFO queues, 6 attack families) and formulated the trust and Dijkstra
+              routing-cost equations. Evaluated a 6-qubit variational node encoder against a matched 307-parameter
+              classical control across 500 D4 episodes and 10 paired seeds, finding statistical parity (0.9990 vs.
+              0.9988 ROC-AUC; 0.9346 vs. 0.9322 PDR) while trust-aware routing cut delivered-packet p95 delay by 7.92
+              ms.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Fleet Simulator Ownership</div>
+                <div class="h-val">20 Robots · 6 Attacks</div>
+                <p>Built 1000 m × 1000 m discrete-time Python simulator with 64-packet FIFO queues, 2 s TTL, and
+                  trust-routing cost equations.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Matched Benchmark</div>
+                <div class="h-val">0.9990 vs. 0.9988 AUC</div>
+                <p>10 paired seeds across 500 D4 episodes showed statistical parity (bootstrap CIs spanning zero)
+                  between 6-qubit VQC &amp; 307-param GAT.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Routing Trade-Off</div>
+                <div class="h-val">−7.92 ms p95 Delay</div>
+                <p>Attention-and-trust Dijkstra routing changed 29.6% of initial routes and cut tail delay by 7.92 ms
+                  with 0.9346 live PDR.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>Python</span><span>PyTorch</span><span>Graph Attention Networks</span>
+              <span>Variational Quantum Circuits</span><span>Dijkstra</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. ROBOCON 2026 (UNDER ARC) -->
+        <article class="work-row work-card reveal" data-owner="arc">
+          <div class="card-header">
+            <span class="owner-tag arc">Under ARC · Team Leader (National AIR 14)</span>
+            <span class="year-pill">2025 – 2026</span>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video controls playsinline preload="metadata">
+                <source src="assets/videos/r26_main_collage.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">DD-Robocon 2026 Full Match &amp; Mechanism Highlight Reel (Audio Enabled)</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video" data-audio="on"
+                data-src="assets/videos/r26_main_collage.mp4"
+                data-title="DD-Robocon 2026 Full Match &amp; Mechanism Highlight Reel (Audio Enabled)">
+                <span class="clip-kind">AUDIO ON</span>
+                <span class="clip-name">Full Highlight Reel</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_arena_kfs.mp4"
+                data-title="Physical Bot: Arena Entry, Meihua Forest &amp; KFS Placement">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">Arena &amp; KFS Placement</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_r1_lifts_r2.mp4"
+                data-title="Physical Bot: R1 Lifts R2 to Place Top-Row Scroll (1670 mm)">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">R1–R2 Lift</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_weapon_util.mp4"
+                data-title="Physical Bot: Dual-Robot Weapon Utilization">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">Weapon Utilization</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_weapon_assembly.mp4"
+                data-title="Physical Bot: ArUco-Aligned Dual-Robot Weapon Assembly">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">Weapon Assembly</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_r1_pickup.mp4"
+                data-title="Physical Bot: R1 Gantry Pick-Up Mechanism">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">R1 Pick-Up</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_r2_pickup.mp4"
+                data-title="Physical Bot: R2 Rack-and-Pinion Pick-Up Mechanism">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">R2 Pick-Up</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_cad_nav.mp4"
+                data-title="CAD Simulation: Autonomous Meihua Forest Navigation">
+                <span class="clip-kind">CAD SIM</span>
+                <span class="clip-name">Autonomous Nav</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_cad_detect.mp4"
+                data-title="CAD Simulation: 3-Stage Scroll &amp; Spearhead Detection">
+                <span class="clip-kind">CAD SIM</span>
+                <span class="clip-name">Object Detection</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_cad_lift.mp4"
+                data-title="CAD Simulation: Telescopic Lead-Screw Lifting Mechanism">
+                <span class="clip-kind">CAD SIM</span>
+                <span class="clip-name">Lifting CAD</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r26_cad_weapon.mp4"
+                data-title="CAD Simulation: Dual-Robot Weapon Assembly">
+                <span class="clip-kind">CAD SIM</span>
+                <span class="clip-name">Weapon CAD</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>DD-Robocon 2026: Online RLS Surface Adaptation &amp; ROS 2 Autonomy</h3>
+            <div class="category">Online System Identification / Adaptive Control &amp; Edge Vision</div>
+            <p>
+              When competition wood flooring invalidated our marble-calibrated odometry, I designed a four-stage Online
+              System Identification pipeline monitoring velocity residuals (<code>e_v = v_actual - v_predicted</code>),
+              running controlled excitations, and updating dynamics via Recursive Least Squares (RLS) without manual PID
+              retuning or policy retraining. Integrated a 5-thread Hailo-8L YOLOv8n + HOG/RF ROS 2 vision pipeline (42
+              FPS,
+              96.2% mAP@0.5), 50 Hz EKF + AMCL/A*/DWA navigation, and 4-ArUco assembly.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Online Surface Adaptation</div>
+                <div class="h-val">4-Stage RLS Loop</div>
+                <p>Detected marble-to-wood traction mismatch via velocity residuals, probed motor response, and updated
+                  θ_t online without retraining.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Edge Vision (ROS 2)</div>
+                <div class="h-val">42 FPS · 96.2% mAP</div>
+                <p>5-thread Hailo-8L (13 TOPS) YOLOv8n + HSV + HOG/RF (92% accuracy) publishing 3D pinhole poses at 20
+                  Hz.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Estimation &amp; Planning</div>
+                <div class="h-val">50 Hz EKF (±3 cm)</div>
+                <p>Decoupled EKF state estimation (encoders + BNO085 + LiDAR) from AMCL, A* (1 Hz), and DWA (10 Hz)
+                  local planning.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>Online RLS</span><span>ROS 2</span><span>Hailo-8L YOLOv8n</span>
+              <span>50 Hz EKF</span><span>AMCL / A* / DWA</span><span>ArUco Homography</span>
+            </div>
+            <div class="work-links">
+              <a href="assets/docs/Robocon_2026_Report.pdf" target="_blank"
+                rel="noopener">Design Report (PDF) →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. CRAZYFLIE 2.1+ (UNDER ARC) -->
+        <article class="work-row work-card reveal" data-owner="arc">
+          <div class="card-header">
+            <span class="owner-tag arc">Under ARC · Technical Contributor (Janhavee Jaware Honors Project)</span>
+            <span class="year-pill">2026</span>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video autoplay muted loop playsinline controls preload="metadata"
+                poster="assets/images/crazyflie_bench.png">
+                <source src="assets/videos/crazyflie_tachometer_nn.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">Automated Dual-ROI Visual Tachometer &amp; Neural OCR Bench Reader</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video"
+                data-src="assets/videos/crazyflie_tachometer_nn.mp4"
+                data-poster="assets/images/crazyflie_bench.png"
+                data-title="Automated Dual-ROI Visual Tachometer &amp; Neural OCR Bench Reader">
+                <span class="clip-kind">VIDEO</span>
+                <span class="clip-name">Visual Tachometer NN</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/crazyflie_bench.png"
+                data-title="Crazyflie 2.1+ Multimeter, Optical Tachometer &amp; Webcam Bench Capture Setup">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Multimeter Bench Rig</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>Crazyflie 2.1+ Energy-Optimal System Identification</h3>
+            <div class="category">Aerial Robotics / SVD Collinearity Diagnostics &amp; Voltage-Sag Calibration</div>
+            <p>
+              Contributed system identification, bench calibration, and SVD regression diagnostics on Janhavee Jaware’s
+              ARC Honors-by-Research quadrotor project when unconstrained OLS regressions on 619 flights produced
+              negative
+              energy coefficients despite R² = 0.879. Built an automated OpenCV optical-tachometer + multimeter bench
+              rig
+              capturing 3.2–4.1 V LiPo sag (CV R² = 0.9959, cutting 4-motor hover RMSE from 1,238 to 508 RPM), exposed
+              severe hover-band collinearity via SVD (<code>cond = 1.53×10⁵</code>), and formulated physics-consistent
+              constrained models (<code>cond = 82.6</code>, Test R² = 0.8526 across 545 clean flights).
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Voltage-Sag Bench Rig</div>
+                <div class="h-val">CV R² = 0.9959</div>
+                <p>Automated OpenCV optical-tachometer &amp; multimeter rig captured ~2,000 RPM sag drop and cut 4-motor
+                  hover RMSE from 1,238 to 508 RPM.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Collinearity Diagnosis</div>
+                <div class="h-val">cond 1.53×10⁵ → 82.6</div>
+                <p>SVD exposed hover-band clustering (r = 0.984–0.999 across ω–ω⁴) causing unphysical negative OLS
+                  coefficients.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Physics-Bounded Fit</div>
+                <div class="h-val">Test R² = 0.8526</div>
+                <p>Idle-anchored NNLS across 545 clean flights preserved strictly positive parameters and identified
+                  agile chirp sweeps needed next.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>System Identification</span><span>SVD Diagnostics</span><span>NNLS</span>
+              <span>OpenCV Bench Rig</span><span>Crazyflie 2.1+</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. ROBOCON 2025 (UNDER ARC) -->
+        <article class="work-row work-card reveal" data-owner="arc">
+          <div class="card-header">
+            <span class="owner-tag arc">Under ARC · Technical Member (National AIR 13)</span>
+            <span class="year-pill">2024 – 2025</span>
+          </div>
+
+          <div class="media-gallery">
+            <div class="media-main">
+              <video autoplay muted loop playsinline controls preload="metadata"
+                poster="assets/images/r25_dribble.png">
+                <source src="assets/videos/r25_dribbling.mp4" type="video/mp4" />
+              </video>
+              <div class="media-bar">Physical Test: Pneumatic 4-Finger Dribbling &amp; Rebound Catch</div>
+            </div>
+            <div class="media-strip">
+              <button class="clip-btn active" type="button" data-type="video"
+                data-src="assets/videos/r25_dribbling.mp4"
+                data-poster="assets/images/r25_dribble.png"
+                data-title="Physical Test: Pneumatic 4-Finger Dribbling &amp; Rebound Catch">
+                <span class="clip-kind">REAL BOT</span>
+                <span class="clip-name">Physical Dribbling</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r25_shoot1.mp4"
+                data-poster="assets/images/r25_shooting.png"
+                data-title="Robot 1 Dual-Roller 45° Projectile Shooting Simulation">
+                <span class="clip-kind">SIM</span>
+                <span class="clip-name">R1 Shooting Sim</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r25_shoot2.mp4"
+                data-poster="assets/images/r25_bot2_shooting.png"
+                data-title="Robot 2 Receptor-to-Shooter Projectile Simulation">
+                <span class="clip-kind">SIM</span>
+                <span class="clip-name">R2 Shooting Sim</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r25_ball_pass.mp4"
+                data-poster="assets/images/r25_passing.png"
+                data-title="R1-to-R2 High-Velocity Ball Passing &amp; Variable-Tension Net Catch">
+                <span class="clip-kind">SIM</span>
+                <span class="clip-name">Ball Passing Sim</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="video"
+                data-src="assets/videos/r25_loco1.mp4"
+                data-poster="assets/images/r25_bot1.png"
+                data-title="3-Wheel Kiwi-Drive Omnidirectional Locomotion Simulation">
+                <span class="clip-kind">SIM</span>
+                <span class="clip-name">Kiwi Locomotion</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/r25_bot1.png"
+                data-title="Robot 1 (21.92 kg) Omnidirectional Kiwi-Drive Basketball Bot">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Robot 1 Build</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/r25_bot2_front.png"
+                data-title="Robot 2 (19.56 kg) Receptor &amp; Shooter Platform">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Robot 2 Build</span>
+              </button>
+              <button class="clip-btn" type="button" data-type="image"
+                data-src="assets/images/r25_shooting.png"
+                data-title="Dual MY6912 (3350 RPM) Pitching Wheel Shooter Assembly">
+                <span class="clip-kind">PHOTO</span>
+                <span class="clip-name">Shooter Assembly</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-info">
+            <h3>DD-Robocon 2025: Telemetry-Calibrated Single-Click Basketball Shooting</h3>
+            <div class="category">Ballistic Modeling / Omnidirectional Kiwi-Drive &amp; Pneumatics</div>
+            <p>
+              Solely responsible for fixing shooting inaccuracy on our dual Kiwi-drive robots: logged field coordinates,
+              battery voltage sag, and MY6912 motor response to train a one-click predictive motor-power model that
+              scored
+              <strong>7/10 makes</strong> in test runs (with the other 3 hitting the rim; live match deployment was
+              blocked by an unrelated dribbler failure). Built alongside 5.92 bar pneumatic 4-finger dribbling and 8.17
+              m/s
+              45° launchers.
+            </p>
+
+            <div class="highlight-boxes">
+              <div class="h-box">
+                <div class="h-lbl">Shooting Power Model</div>
+                <div class="h-val">7/10 Test Makes</div>
+                <p>Compensated range &amp; battery voltage sag with one-click motor power prediction (+3 rim shots;
+                  blocked in match by dribbler failure).</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Omnidirectional Control</div>
+                <div class="h-val">3-Wheel Kiwi PID</div>
+                <p>Closed-loop PID over X–Y 600 PPR encoders and MPU-6050 IMU across 21.92 kg (R1) and 19.56 kg (R2)
+                  platforms.</p>
+              </div>
+              <div class="h-box">
+                <div class="h-lbl">Pneumatics &amp; Launch</div>
+                <div class="h-val">5.92 bar · 8.17 m/s</div>
+                <p>4-finger dribbling claw (46.51 N impulse) and dual MY6912 (3350 RPM) 45° projectile shooting/passing
+                  mechanisms.</p>
+              </div>
+            </div>
+
+            <div class="work-tags">
+              <span>Shooting Power Model</span><span>Kiwi-Drive PID</span><span>Pneumatics</span>
+              <span>MY6912 Motors</span><span>SolidWorks</span>
+            </div>
+            <div class="work-links">
+              <a href="assets/docs/Robocon_2025_Report.pdf" target="_blank"
+                rel="noopener">Design Report (PDF) →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS & PATENTS -->
+  <section id="publications">
+    <div class="wrap">
+      <h2 class="sec-title reveal"><span class="light">Papers &amp;</span> <span class="bold">Patents</span></h2>
+      <div class="exp-card reveal">
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>Detector-to-Delivery Evaluation of Trust-Aware Routing in Simulated UAV–UGV Networks</h4>
+            <span class="exp-date">Submitted · Under Review</span>
+          </div>
+          <div class="meta">A. A. Usmani, <strong>A. P. Pawar</strong>, A. D. J. More, and C. V. Mahamuni (2026)</div>
+          <ul>
+            <li>Solely implemented the Python fleet simulator, formulated trust/routing equations, and ran 500-episode /
+              10-seed comparisons (0.9990 vs. 0.9988 ROC-AUC; −7.92 ms p95 delay).</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>Egocentric Skill Learning for Robot Manipulation</h4>
+            <span class="exp-date">In Preparation · First Author</span>
+          </div>
+          <div class="meta"><strong>A. P. Pawar</strong> — DRDO R&amp;DE(Engrs) Solo Research Project (2026)</div>
+          <ul>
+            <li>End-to-end wearable RealSense RGB-D/IMU deprojection (94.1% tracking validity), MS-TCN++ primitive
+              segmentation (87.8% accuracy), ACT co-training, and 142 Hz Mink QP Unitree G1 retargeting (6.4 mm error).
+            </li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>2 Pending Patents: Air Duct Monitoring Robot &amp; Adaptive Pipe Inspection Robot</h4>
+            <span class="exp-date">Primary Inventor (2025–2026)</span>
+          </div>
+          <div class="meta">System-Level Mechanical &amp; Perception Intellectual Property</div>
+          <ul>
+            <li>Claims (1) passively self-locking dual-chassis lead-screw wall climbing with LiDAR-odor heatmaps, and
+              (2) spring-loaded 6-wheel diameter-adaptive pipe crawling with domain-adapted RTSP defect inspection.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="wrap">
+      <h2 class="sec-title reveal"><span class="light">My</span> <span class="bold">Timeline</span></h2>
+      <div class="exp-card reveal">
+        <div class="exp-head"><span>Experience &amp; Service</span></div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>Robotics &amp; AI Research Intern — DRDO R&amp;DE(Engrs)</h4>
+            <span class="exp-date">Jul 2026 – Present</span>
+          </div>
+          <div class="meta">Ministry of Defence, Govt. of India · Pune (Hybrid, 1-Year Concurrent Internship)</div>
+          <ul>
+            <li>Solo egocentric-to-humanoid imitation learning project from RGB-D/IMU ingestion to physical Unitree G1
+              upper-body hardware validation.</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>Research Intern — Jeevan Drones &amp; Energy Technology (AUSD)</h4>
+            <span class="exp-date">Jul 2026 – Sep 2026</span>
+          </div>
+          <div class="meta">Aerospace &amp; Unmanned Systems Division</div>
+          <ul>
+            <li>Built the discrete-time 20-node UAV–UGV network simulator and trust-routing benchmarks underlying our
+              submitted paper.</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>General Secretary &amp; Team Leader — Agnel Robotics Club (ARC)</h4>
+            <span class="exp-date">Aug 2024 – Present</span>
+          </div>
+          <div class="meta">Fr. Conceicao Rodrigues Institute of Technology (FCRIT)</div>
+          <ul>
+            <li>Led 20+ member robotics team to national DD-Robocon AIR 14 (2026) and AIR 13 (2025); mentored members in
+              ROS 2, Gazebo, SolidWorks, and firmware.</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-row">
+            <h4>STEM Volunteer &amp; CS/Electronics Instructor</h4>
+            <span class="exp-date">Jul 2023 – Aug 2026</span>
+          </div>
+          <div class="meta">Hirkani Parivar Foundation (18 mos, Letter of Appreciation) &amp; Reliable Education Classes
+            (~30 students/cohort)</div>
+          <ul>
+            <li>Taught computing literacy to underserved rural students and instructed Grade 12 cohorts in C++, Python,
+              and electronics using self-authored notes and exams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2>Get in <span class="violet">Touch</span></h2>
+        <p>Applying for Fall 2027 Master of Science in Robotics (MSR) at CMU. Happy to discuss research, control
+          systems, and robotics engineering.</p>
+        <div class="contact-actions">
+          <a href="mailto:arpit.pawar0930@gmail.com" class="btn solid">arpit.pawar0930@gmail.com</a>
+          <a href="assets/docs/Arpit_Pawar_CMU_Resume.pdf" class="btn outline">DOWNLOAD CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Arpit Pramod Pawar · +91 8355964113 · Navi Mumbai &amp; Pune, India</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
