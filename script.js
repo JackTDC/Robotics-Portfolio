@@ -116,6 +116,11 @@ document.querySelectorAll(".media-gallery").forEach((gallery) => {
           </video>
           <div class="media-bar">${title}</div>
         `;
+        const newVid = main.querySelector("video");
+        if (newVid) {
+          newVid.load();
+          newVid.play().catch(() => {});
+        }
       } else {
         main.innerHTML = `
           <img src="${src}" alt="${title}" loading="lazy" />
