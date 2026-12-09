@@ -212,11 +212,40 @@ section { padding: 92px 0; }
   border: 1px solid var(--border); border-radius: 22px; padding: 26px;
   display: flex; flex-direction: column;
 }
-.profile-monogram {
-  height: 110px; border-radius: 16px; margin-bottom: 18px;
-  background: linear-gradient(135deg, var(--violet-faint), rgba(56, 189, 248, 0.12));
-  border: 1px solid var(--border); display: grid; place-items: center;
-  font-size: 2.2rem; font-weight: 800; letter-spacing: 0.08em; color: var(--violet);
+.profile-popout {
+  position: relative; width: 100%; height: 224px; margin-bottom: 18px;
+  overflow: hidden; border-radius: 0 0 18px 18px;
+}
+.popout-box {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 158px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 25%, rgba(167, 139, 250, 0.34), rgba(56, 189, 248, 0.14) 58%, rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  box-shadow: inset 0 0 28px rgba(167, 139, 250, 0.18), 0 10px 26px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+:root[data-theme="light"] .popout-box {
+  background: radial-gradient(circle at 50% 25%, rgba(124, 58, 237, 0.22), rgba(2, 132, 199, 0.12) 60%, rgba(226, 232, 240, 0.9));
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: inset 0 0 24px rgba(124, 58, 237, 0.12), 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.popout-box::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(167, 139, 250, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  pointer-events: none;
+}
+.popout-img {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: 212px; width: auto; max-width: none; z-index: 2; pointer-events: none;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(167, 139, 250, 0.28));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.about-card:hover .popout-img {
+  transform: translateX(-50%) translateY(-5px) scale(1.03);
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.36));
 }
 .about-card p { color: var(--dim); font-size: 15px; line-height: 1.65; }
 .status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--violet); margin: 16px 0 20px; }
